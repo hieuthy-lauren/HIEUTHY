@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureTech Job Fair - Explore Exciting Careers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif; /* Clear, readable font */
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: -2;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 4s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.4;
+            z-index: -1;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 4em; /* Larger font for advertising style */
+            font-weight: 700;
+            text-shadow: 0 0 20px #00d4ff;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #00d4ff; }
+            to { text-shadow: 0 0 30px #00d4ff, 0 0 40px #00d4ff; }
+        }
+        header p {
+            font-size: 1.5em; /* Larger subtitle */
+            margin-top: 10px;
+            text-shadow: 0 0 10px #00d4ff;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .job-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 40px 0;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .job-section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 40px rgba(0, 255, 255, 0.5);
+        }
+        .job-section h2 {
+            color: #00d4ff;
+            font-size: 3em; /* Larger headings */
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00d4ff;
+            text-align: center;
+        }
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        .image-gallery img {
+            width: calc(50% - 10px); /* Adjusted for 2 images */
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        .image-gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+        .job-section .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .job-section .text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .job-section .text p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em; /* Slightly larger text */
+        }
+        .job-section .text h3 {
+            color: #00d4ff;
+            font-size: 1.5em; /* Larger subheadings */
+            font-weight: 700;
+            margin-top: 20px;
+        }
+        .job-section .text ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .job-section .text ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 1.1em;
+        }
+        .job-section .text ul li {
+    margin-bottom: 10px;
+    padding-left: 35px;   /* tăng khoảng cách */
+    position: relative;
+    font-size: 1.1em;
+}
+
+.job-section .text ul li::before {
+    content: '🚀';
+    position: absolute;
+    left: 0;
+    top: 0.2em;          /* canh thẳng hàng chữ */
+}
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            color: white;
+            padding: 20px 40px; /* Larger button */
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-size: 1.2em; /* Larger font */
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            text-align: center;
+        }
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+        }
+        .testimonials {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .testimonials h3 {
+            color: #00d4ff;
+            font-size: 2.5em; /* Larger */
+            font-weight: 700;
+        }
+        .testimonial {
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.1em;
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        footer {
+            background: #0f0f23;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #00d4ff;
+        }
+        @media (max-width: 768px) {
+            .image-gallery img {
+                width: 100%;
+            }
+            .job-section .details {
+                flex-direction: column;
+            }
+            header h1 {
+                font-size: 3em;
+            }
+            .job-section h2 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JOIN THE FUTURE: CAREERS THAT DEFINE TOMORROW!</h1>
+        <p>Discover Revolutionary Roles in Space Tourism, Consciousness Engineering, and Digital Defense – Apply Now and Launch Your Career!</p>
+    </header>
+    
+    <div class="container">
+        <section class="job-section">
+            <h2>SPACE TOUR GUIDE: EXPLORE THE COSMOS!</h2>
+            <div class="image-gallery">
+                <img src="https://e8nis7hjvhf.exactdn.com/wp-content/uploads/2016/06/Space-Tourism-blog-banner.jpg" alt="Space Shuttle Launch">
+                <img src="https://blog.daytripto.com/wp-content/uploads/2025/05/what-is-space-tourism.webp" alt="Earth from Space">
+            </div>
+            <div class="details">
+                <div class="text">
+                    <p>Blast Off into Adventure! As a Space Tour Guide at FutureTech, you'll lead epic journeys through the stars, guiding tourists on unforgettable orbital voyages. Showcase the wonders of the universe and ensure every trip is safe and spectacular!</p>
+                    <p>Be the Hero of the Cosmos – Join Our Elite Team Today!</p>
+                    <h3>Key Responsibilities:</h3>
+                    <ul>
+                        <li>Conduct guided tours in low-Earth orbit and beyond.</li>
+                        <li>Educate participants on space science and exploration.</li>
+                        <li>Manage emergency protocols and passenger safety.</li>
+                        <li>Develop customized itineraries for VIP clients.</li>
+                    </ul>
+                    <h3>Requirements:</h3>
+                    <ul>
+                        <li>Bachelor's degree in Astronomy, Aerospace Engineering, or related field.</li>
+                        <li>Minimum 2 years experience in tourism, education, or public speaking.</li>
+                        <li>Certified in space travel safety and zero-gravity operations.</li>
+                        <li>Excellent communication skills and a passion for the stars.</li>
+                    </ul>
+                    <h3>Benefits:</h3>
+                    <ul>
+                        <li>Competitive salary with performance bonuses.</li>
+                        <li>Free space travel for you and your family.</li>
+                        <li>Access to cutting-edge research facilities.</li>
+                        <li>Opportunities for international travel and conferences.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#apply" class="cta-button">APPLY NOW AND REACH FOR THE STARS!</a>
+        </section>
+        
+        <section class="job-section">
+            <h2>CONSCIOUSNESS TRANSFER SURGEON: REDEFINE HUMANITY!</h2>
+            <div class="image-gallery">
+                <img src="https://ocd.vn/wp-content/uploads/2024/10/Brain-Computer-Interface.jpg" alt="Brain Surgery">
+                <img src="https://assets.iflscience.com/assets/articleNo/28839/aImg/5252/1464364902-529-could-you-transfer-your-consciousness-to-another-body-o.webp" alt="Neuroscience Lab">
+            </div>
+            <div class="details">
+                <div class="text">
+                    <p>Unlock the Future of Medicine! As a Consciousness Transfer Surgeon, perform groundbreaking surgeries to transfer minds into digital realms. Pioneer ethical innovations and change lives forever – Your Expertise Matters!</p>
+                    <p>Become a Legend in Science – Apply Today!</p>
+                    <h3>Key Responsibilities:</h3>
+                    <ul>
+                        <li>Perform consciousness transfer surgeries using cutting-edge equipment.</li>
+                        <li>Conduct pre- and post-operative consultations with patients.</li>
+                        <li>Integrate AI systems with biological neural networks.</li>
+                        <li>Research and develop new protocols for consciousness preservation.</li>
+                    </ul>
+                    <h3>Requirements:</h3>
+                    <ul>
+                        <li>MD in Neurosurgery or equivalent, with board certification.</li>
+                        <li>5+ years of experience in complex surgical procedures.</li>
+                        <li>Expertise in AI-human interfaces and quantum neuroscience.</li>
+                        <li>Strong ethical grounding and commitment to patient welfare.</li>
+                    </ul>
+                    <h3>Benefits:</h3>
+                    <ul>
+                        <li>Leading-edge salary and research grants.</li>
+                        <li>Participation in global conferences on consciousness studies.</li>
+                        <li>Access to proprietary AI tools and simulations.</li>
+                        <li>Comprehensive health and digital immortality benefits.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#apply" class="cta-button">JOIN THE REVOLUTION – APPLY NOW!</a>
+        </section>
+        
+        <section class="job-section">
+            <h2>CYBERSECURITY SPECIALIST: GUARD THE DIGITAL FRONTIER!</h2>
+            <div class="image-gallery">
+                <img src="https://wiweb.vn/wp-content/uploads/2025/09/cyber-security-la-gi-1.png" alt="Cybersecurity Dashboard">
+                <img src="https://certiprof.com/cdn/shop/articles/Cybersecurity_certiprof.webp?v=1741879682&width=1312" alt="Digital Network Security">
+            </div>
+            <div class="details">
+                <div class="text">
+                    <p>Defend Against the Unknown! As a Cybersecurity Specialist, protect the world from cyber threats in a high-tech era. Innovate defenses, thwart attacks, and secure the future – Your Skills Are Essential!</p>
+                    <p>Be the Shield of Tomorrow – Start Your Journey Now!</p>
+                    <h3>Key Responsibilities:</h3>
+                    <ul>
+                        <li>Develop and implement advanced security protocols.</li>
+                        <li>Conduct penetration testing and vulnerability assessments.</li>
+                        <li>Respond to cyber incidents and mitigate threats in real-time.</li>
+                        <li>Collaborate with AI systems for automated defense strategies.</li>
+                    </ul>
+                    <h3>Requirements:</h3>
+                    <ul>
+                        <li>Bachelor's in Computer Science, Cybersecurity, or related field.</li>
+                        <li>Certifications such as CISSP, CEH, or OSCP.</li>
+                        <li>3+ years in cybersecurity roles, preferably in high-stakes environments.</li>
+                        <li>Proficiency in ethical hacking and threat intelligence.</li>
+                    </ul>
+                    <h3>Benefits:</h3>
+                    <ul>
+                        <li>Competitive compensation with equity options.</li>
+                        <li>Continuous training in emerging technologies.</li>
+                        <li>Flexible remote work and global collaboration.</li>
+                        <li>Access to state-of-the-art cybersecurity labs.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#apply" class="cta-button">SECURE YOUR FUTURE – APPLY NOW!</a>
+        </section>
+        
+        <section class="testimonials">
+            <h3>What Our Pioneers Say</h3>
+            <div class="testimonial">"Joining FutureTech as a Space Tour Guide was a dream come true. The views are incredible, and the team is out of this world!" - Alex Rivera, Space Tour Guide</div>
+            <div class="testimonial">"As a Consciousness Transfer Surgeon, I'm part of history. The technology is mind-blowing, and the ethics are paramount." - Dr. Lena Chen, Consciousness Transfer Surgeon</div>
+            <div class="testimonial">"Cybersecurity at FutureTech is thrilling. Every day is a battle against the unknown, and we're always one step ahead." - Jordan Patel, Cybersecurity Specialist</div>
+        </section>
+        
+        <section id="apply" class="job-section">
+            <h2>Ready to Shape the Future?</h2>
+            <p>At FutureTech Job Fair, we're seeking visionaries who dare to innovate. Submit your resume, cover letter, and a brief statement on why you're the perfect fit for the future. Email us at careers@futuretech.com or apply via our portal. Limited spots available—don't miss your chance to be part of something extraordinary!</p>
+            <a href="mailto:careers@futuretech.com" class="cta-button">SEND YOUR APPLICATION TODAY!</a>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 FutureTech Job Fair. All rights reserved. Innovating the future, one career at a time. | Contact: info@futuretech.com</p>
+    </footer>
+</body>
+</html>
